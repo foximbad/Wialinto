@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07100c">
+  <title>NEXORA — пространство общения</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <main id="authView" class="auth-shell">
+    <section class="auth-brand">
+      <div class="brand-mark">N<span>✳</span></div>
+      <div class="eyebrow">YOUR SPACE. YOUR PEOPLE.</div>
+      <h1>Связь без<br><em>границ.</em></h1>
+      <p>NEXORA — место, где идеи встречаются, а разговоры не заканчиваются.</p>
+      <div class="auth-art"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="core">N</div><span class="float-tag tag-a">✦ connect</span><span class="float-tag tag-b">● online</span></div>
+      <div class="brand-foot">PRIVATE BY DESIGN <span>•</span> BUILT TO CONNECT</div>
+    </section>
+    <section class="auth-panel">
+      <div class="mobile-brand"><div class="brand-mark">N<span>✳</span></div><b>NEXORA</b></div>
+      <div class="auth-card">
+        <div class="eyebrow" id="authEyebrow">WELCOME BACK</div>
+        <h2 id="authTitle">С возвращением</h2>
+        <p class="muted" id="authSubtitle">Войди, чтобы продолжить общение.</p>
+        <form id="authForm">
+          <label id="nameLabel" class="hidden">Имя пользователя<input id="displayName" autocomplete="nickname" placeholder="Например, Alex"></label>
+          <label>Email<input id="email" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+          <label>Пароль<input id="password" type="password" autocomplete="current-password" placeholder="Минимум 6 символов" minlength="6" required></label>
+          <button class="primary-btn full" id="authSubmit" type="submit">Войти <span>↗</span></button>
+        </form>
+        <div class="auth-switch"><span id="switchText">Впервые здесь?</span> <button id="switchMode" type="button">Создать аккаунт</button></div>
+        <p class="auth-note">Продолжая, ты соглашаешься соблюдать правила уважительного общения.</p>
+        <div id="authMessage" class="notice hidden" role="status"></div>
+      </div>
+      <div class="auth-bottom">NEXORA <span>VERSION 1.0</span></div>
+    </section>
+  </main>
+
+  <main id="appView" class="app-shell hidden">
+    <aside class="sidebar" id="sidebar">
+      <div class="side-brand"><div class="brand-mark small">N<span>✳</span></div><span>NEXORA</span><button class="mobile-close" id="closeSidebar">×</button></div>
+      <div class="side-label">WORKSPACE</div>
+      <nav>
+        <button class="nav-item active" data-view="home"><span>⌂</span> Обзор</button>
+        <button class="nav-item" data-view="global"><span>◉</span> Общий чат <i class="live-dot"></i></button>
+        <button class="nav-item" data-view="people"><span>⌕</span> Люди</button>
+      </nav>
+      <div class="side-label chat-label">ТВОИ ДИАЛОГИ <button id="refreshChats" title="Обновить">↻</button></div>
+      <div id="dialogList" class="dialog-list"><div class="empty-side">Пока нет диалогов</div></div>
+      <div class="sidebar-bottom">
+        <button class="nav-item" data-view="settings"><span>⚙</span> Настройки</button>
+        <div class="mini-profile"><div class="avatar" id="sideAvatar">N</div><div class="mini-user"><b id="sideName">Пользователь</b><small id="sideEmail">user@email.com</small></div><button id="logoutBtn" title="Выйти">↗</button></div>
+      </div>
+    </aside>
+    <section class="main-area">
+      <header class="topbar"><button id="menuToggle" class="menu-toggle">☰</button><div class="breadcrumb">NEXORA <span>/</span> <b id="pageName">Обзор</b></div><div class="top-actions"><span class="status-pill"><i></i> Система активна</span><button class="icon-btn" id="topProfile" title="Профиль">◉</button></div></header>
+      <div class="content" id="content">
+        <section class="welcome-row"><div><div class="eyebrow">ТВОЁ ПРОСТРАНСТВО</div><h1>Привет, <span id="welcomeName">друг</span><span class="green-dot">.</span></h1><p class="muted">Хороший день, чтобы начать интересный разговор.</p></div><div class="date-chip" id="todayDate"></div></section>
+        <section class="hero-card"><div class="hero-copy"><div class="eyebrow">THE WORLD IS ONE MESSAGE AWAY</div><h2>Твоя следующая<br>история начинается <em>здесь.</em></h2><p>Заходи в общий чат, находи людей и создавай новые диалоги.</p><button class="primary-btn" data-action="global">Открыть общий чат <span>↗</span></button></div><div class="hero-graphic"><div class="graphic-ring ring1"></div><div class="graphic-ring ring2"></div><div class="graphic-center">N<span>✳</span></div><div class="graphic-orb orb1"></div><div class="graphic-orb orb2"></div><div class="graphic-orb orb3"></div></div><div class="hero-index">01 <span>/ 03</span></div></section>
+        <section class="stats-grid"><article class="stat-card"><span class="stat-icon">◉</span><small>ТВОЙ СТАТУС</small><strong>На связи</strong><span class="stat-foot"><i class="live-dot"></i> Аккаунт активен</span></article><article class="stat-card"><span class="stat-icon">✉</span><small>СООБЩЕНИЯ</small><strong id="messageCount">0</strong><span class="stat-foot">В этой сессии</span></article><article class="stat-card"><span class="stat-icon">⌕</span><small>ВОЗМОЖНОСТИ</small><strong>∞</strong><span class="stat-foot">Новые знакомства</span></article></section>
+        <section class="lower-grid"><article class="panel activity-panel"><div class="panel-head"><div><div class="eyebrow">RECENT ACTIVITY</div><h3>Последние сообщения</h3></div><button class="text-btn" data-action="global">Перейти в чат ↗</button></div><div id="recentMessages" class="recent-list"><div class="empty-state">Здесь появятся твои последние сообщения.</div></div></article><article class="panel tip-panel"><div class="tip-symbol">✳</div><div class="eyebrow">NEXORA TIP</div><h3>Будь собой.<br>Начни с простого.</h3><p>Иногда одно короткое «привет» становится началом отличной дружбы.</p><button class="outline-btn" data-action="people">Найти людей ↗</button></article></section>
+      </div>
+    </section>
+  </main>
+  <div id="toast" class="toast"></div>
+  <script src="./config.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
